@@ -1,0 +1,26 @@
+# Credentialed and derived data never leave this machine (PhysioNet DUA)
+data/
+results/mimic/
+mlruns/
+mlartifacts/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Editors and OS
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env

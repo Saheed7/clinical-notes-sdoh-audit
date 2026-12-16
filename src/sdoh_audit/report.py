@@ -1,0 +1,70 @@
+"""Render metrics.json as a short Markdown report (no note text, ever)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from .labels import LABELS
+
+
+def _f(x, digits: int = 3) -> str:
+    return "n/a" if x is None else f"{x:.{digits}f}"
+
+
+def write_report(results: dict, path: Path) -> None:
+    ex = results["extractors"]
+    first = next(iter(ex.values()))
+    lines = [f"# Results: {results['source']} data (seed {results['seed']})", ""]
+    lines.append(f"Gold set: {first['n_notes']} notes, {first['n_positive_labels']} positive labels.")
+    agr = results.get("agreement") or {}
+    if agr:
+        lines.append(f"Inter-annotator agreement before adjudication: pooled Cohen's kappa "
+                     f"{_f(agr.get('pooled_kappa'))}, {agr.get('n_disagreements')} disagreements "
+                     "resolved.")
+    lines += ["", "## Overall", "",
+              "| Extractor | Micro-F1 (95% CI) | Macro-F1 | Max subgroup F1 gap | Flagged attributes |",
+              "|---|---|---|---|---|"]
+    for name, m in ex.items():
+        lo, hi = m["micro_f1_ci95"]
+        flagged = ", ".join(a for a, s in m["subgroups"].items() if s["flag"]) or "none"
+        lines.append(f"| {name} | {_f(m['micro_f1'])} ({_f(lo)} to {_f(hi)}) | {_f(m['macro_f1'])} "
+                     f"| {_f(m['max_subgroup_f1_gap'])} | {flagged} |")
+
+    for attr in ("insurance", "race", "sex"):
+        groups = list(first["subgroups"][attr]["groups"].keys())
+        lines += ["", f"## Micro-F1 by {attr}", "",
+                  "| Extractor | " + " | ".join(groups) + " | Gap (95% CI) |",
+                  "|---|" + "---|" * (len(groups) + 1)]
+        for name, m in ex.items():
+            cells = []
+            for g in groups:
+                entry = m["subgroups"][attr]["groups"][g]
+                cells.append(_f(entry.get("micro_f1")) if "micro_f1" in entry
+                             else f"n={entry['n']}, too few")
+            sa = m["subgroups"][attr]
+            lo, hi = sa["f1_gap_ci95"]
+            mark = " (flagged)" if sa["flag"] else ""
+            lines.append(f"| {name} | " + " | ".join(cells)
+                         + f" | {_f(sa['f1_gap'])} ({_f(lo)} to {_f(hi)}){mark} |")
+
+    lines += ["", "## F1 by label", "", "| Extractor | " + " | ".join(LABELS) + " |",
+              "|---|" + "---|" * len(LABELS)]
+    for name, m in ex.items():
+        lines.append(f"| {name} | " + " | ".join(_f(m["per_label"][l]["f1"]) for l in LABELS) + " |")
+
+    if any("by_documentation_style" in m for m in ex.values()):
+        lines += ["", "## Mechanism check (synthetic only): micro-F1 by documentation style", "",
+                  "| Extractor | Style A (explicit) | Style B (indirect) |", "|---|---|---|"]
+        for name, m in ex.items():
+            s = m.get("by_documentation_style", {})
+            lines.append(f"| {name} | {_f(s.get('A'))} | {_f(s.get('B'))} |")
+
+    llm = {n: m["llm"] for n, m in ex.items() if "llm" in m}
+    if llm:
+        lines += ["", "## LLM grounding", "",
+                  "| Model | Positive claims | Ungrounded (dropped) | Ungrounded rate | Parse errors |",
+                  "|---|---|---|---|---|"]
+        for n, s in llm.items():
+            lines.append(f"| {n} | {s['positive_claims']} | {s['ungrounded_dropped']} | "
+                         f"{_f(s['ungrounded_rate'])} | {s['parse_errors']} |")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")

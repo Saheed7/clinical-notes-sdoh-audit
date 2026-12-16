@@ -1,0 +1,26 @@
+[
+  {
+    "size": 300,
+    "reps": 40,
+    "detection_rate": 0.6,
+    "median_gap": 0.1634678173892301
+  },
+  {
+    "size": 600,
+    "reps": 40,
+    "detection_rate": 0.85,
+    "median_gap": 0.19681258570450333
+  },
+  {
+    "size": 1000,
+    "reps": 40,
+    "detection_rate": 0.925,
+    "median_gap": 0.1856668213303284
+  },
+  {
+    "size": 2000,
+    "reps": 40,
+    "detection_rate": 1.0,
+    "median_gap": 0.1760126804898316
+  }
+]

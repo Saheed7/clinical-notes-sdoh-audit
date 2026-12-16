@@ -1,0 +1,19 @@
+{
+  "note": "Reference metrics from the committed synthetic run (seed 7). The gate compares candidates against these. Tolerances are placeholders: set real ones with clinical and equity stakeholders.",
+  "tolerances": {
+    "max_f1_drop": 0.02,
+    "max_subgroup_gap": 0.15,
+    "max_ungrounded_rate": 0.05
+  },
+  "extractors": {
+    "rules": {
+      "micro_f1": 0.6667,
+      "max_subgroup_f1_gap": 0.09
+    },
+    "tfidf": {
+      "micro_f1": 0.8616,
+      "max_subgroup_f1_gap": 0.0913
+    }
+  },
+  "fallback": "tfidf"
+}
