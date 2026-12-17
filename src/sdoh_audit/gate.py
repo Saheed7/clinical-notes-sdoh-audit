@@ -6,7 +6,9 @@ than the recorded baseline.
 Fails (exit 1) if, versus baselines/reference_metrics.json:
   * micro-F1 drops by more than `max_f1_drop`, or
   * the largest subgroup F1 gap exceeds `max_subgroup_gap`, or
-  * for an LLM, the ungrounded-claim rate exceeds `max_ungrounded_rate`.
+  * for an LLM, the ungrounded-claim rate exceeds `max_ungrounded_rate`, or
+  * no subgroup was large enough to score (an audit that measured nothing
+    must not pass).
 The tolerances are starting points; set real ones with clinical and equity
 stakeholders before using this on anything that informs care.
 """
@@ -29,6 +31,9 @@ def check(candidate: dict, baseline: dict, extractor: str) -> list[str]:
     drop = base["micro_f1"] - cand["micro_f1"]
     if drop > tol["max_f1_drop"]:
         failures.append(f"micro-F1 fell {drop:.3f} (limit {tol['max_f1_drop']})")
+    subgroups = cand.get("subgroups")
+    if subgroups is not None and all(s.get("best_group") is None for s in subgroups.values()):
+        failures.append("no subgroup was large enough to score: the fairness audit did not run")
     if cand["max_subgroup_f1_gap"] > tol["max_subgroup_gap"]:
         failures.append(f"subgroup F1 gap {cand['max_subgroup_f1_gap']:.3f} "
                         f"(limit {tol['max_subgroup_gap']})")

@@ -26,9 +26,13 @@ def write_report(results: dict, path: Path) -> None:
               "|---|---|---|---|---|"]
     for name, m in ex.items():
         lo, hi = m["micro_f1_ci95"]
+        scored = any(s["best_group"] is not None for s in m["subgroups"].values())
         flagged = ", ".join(a for a, s in m["subgroups"].items() if s["flag"]) or "none"
+        gap = _f(m["max_subgroup_f1_gap"]) if scored else "not scored"
+        if not scored:
+            flagged = "n/a (groups too small)"
         lines.append(f"| {name} | {_f(m['micro_f1'])} ({_f(lo)} to {_f(hi)}) | {_f(m['macro_f1'])} "
-                     f"| {_f(m['max_subgroup_f1_gap'])} | {flagged} |")
+                     f"| {gap} | {flagged} |")
 
     for attr in ("insurance", "race", "sex"):
         groups = list(first["subgroups"][attr]["groups"].keys())
@@ -42,10 +46,13 @@ def write_report(results: dict, path: Path) -> None:
                 cells.append(_f(entry.get("micro_f1")) if "micro_f1" in entry
                              else f"n={entry['n']}, too few")
             sa = m["subgroups"][attr]
-            lo, hi = sa["f1_gap_ci95"]
-            mark = " (flagged)" if sa["flag"] else ""
-            lines.append(f"| {name} | " + " | ".join(cells)
-                         + f" | {_f(sa['f1_gap'])} ({_f(lo)} to {_f(hi)}){mark} |")
+            if sa["best_group"] is None:  # fewer than 2 groups large enough to score
+                gap_cell = "not scored"
+            else:
+                lo, hi = sa["f1_gap_ci95"]
+                mark = " (flagged)" if sa["flag"] else ""
+                gap_cell = f"{_f(sa['f1_gap'])} ({_f(lo)} to {_f(hi)}){mark}"
+            lines.append(f"| {name} | " + " | ".join(cells) + f" | {gap_cell} |")
 
     lines += ["", "## F1 by label", "", "| Extractor | " + " | ".join(LABELS) + " |",
               "|---|" + "---|" * len(LABELS)]

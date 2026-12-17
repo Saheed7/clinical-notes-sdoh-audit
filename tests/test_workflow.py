@@ -63,6 +63,9 @@ def test_gate_blocks_regressions():
                                   "llm": {"ungrounded_rate": 0.2}}}}
     assert gate.check(good, base, "x") == []
     assert len(gate.check(worse, base, "x")) == 3
+    unscored = {"extractors": {"x": {"micro_f1": 0.9, "max_subgroup_f1_gap": 0.0,
+                                     "subgroups": {"sex": {"best_group": None}}}}}
+    assert any("did not run" in f for f in gate.check(unscored, base, "x"))
 
 
 def test_mimic_path_uses_cross_validation(tmp_path):
