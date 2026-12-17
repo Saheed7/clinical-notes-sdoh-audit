@@ -7,7 +7,9 @@ fairness audit, statistical power analysis and a release gate.**
 [![CI](https://github.com/Saheed7/clinical-notes-sdoh-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/Saheed7/clinical-notes-sdoh-audit/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
 Do LLMs find social needs in clinical notes equally well for every patient group? A reproducible fairness audit with local LLMs, statistical power analysis and a release gate.
+
 Housing instability, food insecurity, transportation barriers, unemployment,
 social isolation and substance use shape outcomes, yet they are rarely coded.
 They live in free text. Extracting them automatically is useful only if the
