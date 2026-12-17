@@ -85,15 +85,27 @@ Full tables: [`results/synthetic/results.md`](results/synthetic/results.md).
    | 1,000 | 92% | 0.186 |
    | 2,000 | 100% | 0.176 |
 
-### What this changes: gate v2
+### What this changed: gate v2
 
 Gate v1 was set before any LLM ran, and it blocks a model whose subgroup F1 gap
-exceeds 15 points. It failed Llama, and that result stays on record. The
-diagnosis shows the F1 gap is the wrong release criterion: it cannot separate a
-model that misses one group's needs from one that over-flags everyone equally,
-and it penalises groups with few positives. The next version gates on the gaps
-in recall (missed needs) and false-positive rate (false alarms) separately, with
-bootstrap CIs, and is fixed before it is applied to new models.
+exceeds 15 points. It failed Llama, and that result stays on record
+(`--version v1` reproduces it). The diagnosis shows the F1 gap is the wrong
+release criterion: it cannot separate a model that misses one group's needs from
+one that over-flags everyone equally, and it penalises groups with few positives.
+
+Gate v2, now the default, checks equalized odds instead. It fails a model when
+the gap in **recall** (missed needs) exceeds 10 points or the gap in
+**false-positive rate** (false alarms) exceeds 5 points, in either case only if
+the 95% CI excludes zero. It warns when a gap is large but not significant, and
+when any group's precision falls below 0.60, so reviewer burden stays visible.
+Specification and limitations: [`docs/gate_v2.md`](docs/gate_v2.md). Its limits
+were chosen after seeing the synthetic results, so the MIMIC run is its first
+real test.
+
+On the synthetic gold set, v2 passes rules and TF-IDF. For the rules it warns of
+a 10.5-point recall gap against Medicaid patients (95% CI -0.111 to 0.327): the
+planted bias, visible but not significant at 300 notes, as the power analysis
+predicts.
 
 ## How it works
 
@@ -109,7 +121,9 @@ bootstrap CIs, and is fixed before it is applied to new models.
           audit:    F1 and recall by sex, race, insurance; gap + bootstrap CI
                     flag only if gap > 5 points AND CI excludes 0
           compare:  paired bootstrap of every extractor against TF-IDF
-          gate v1:  fail on F1 drop > 2 pts, subgroup F1 gap > 15 pts, ungrounded rate > 5%
+          gate v2:  fail on F1 drop > 2 pts, significant recall gap > 10 pts,
+                    significant false-positive-rate gap > 5 pts, ungrounded rate > 5%
+                    (v1, kept for the record: subgroup F1 gap > 15 pts)
 ```
 
 **Design decisions**
@@ -133,7 +147,7 @@ conda create -n sdoh python=3.11 -y
 conda activate sdoh
 pip install -e ".[dev]"
 
-pytest -q                                   # 35 tests, about 2 seconds
+pytest -q                                   # 37 tests, about 2 seconds
 python -m sdoh_audit.experiment             # rules + TF-IDF on synthetic data
 python -m sdoh_audit.gate --candidate results/synthetic/metrics.json --extractor tfidf
 python -m sdoh_audit.power --reps 40        # about 1 minute
@@ -154,6 +168,7 @@ Interpreter"); the Testing panel picks up the tests automatically.
    ```bash
    python -m sdoh_audit.experiment --llm llama3.1:8b --llm qwen2.5:7b
    python -m sdoh_audit.gate --candidate results/synthetic/metrics.json --extractor llm:llama3.1:8b
+   python -m sdoh_audit.gate --candidate results/synthetic/metrics.json --extractor llm:llama3.1:8b --version v1
    ```
    Expect a few seconds per synthetic note on a laptop CPU, longer for real
    discharge notes; a GPU is much faster. The first run of 300 notes per model can
@@ -204,12 +219,12 @@ src/sdoh_audit/
   evaluate.py        F1, bootstrap CIs, subgroup audit, kappa
   experiment.py      runs everything, writes results/, optional MLflow
   power.py           annotation-size power analysis
-  gate.py            CI release gate
+  gate.py            CI release gate (v2 equalized odds; v1 kept with --version v1)
   report.py          metrics.json to results.md
 configs/default.yaml
 baselines/reference_metrics.json
-docs/                annotation protocol, data governance, model card
-tests/               35 tests: rules, LLM guard and grounding, metrics, workflow
+docs/                annotation protocol, data governance, model card, gate v2 spec
+tests/               37 tests: rules, LLM guard and grounding, metrics, workflow
 ```
 
 ## Limitations

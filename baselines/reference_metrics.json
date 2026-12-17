@@ -1,5 +1,5 @@
 {
-  "note": "Reference metrics from the committed synthetic run (seed 7). The gate compares candidates against these. Tolerances are placeholders: set real ones with clinical and equity stakeholders.",
+  "note": "Reference metrics from the committed synthetic run (seed 7). Gate v1 tolerances were set before any LLM ran. Gate v2 tolerances were set after the synthetic LLM results (see docs/gate_v2.md); the MIMIC run is their first prospective test. All tolerances are placeholders to be set with clinical and equity stakeholders.",
   "tolerances": {
     "max_f1_drop": 0.02,
     "max_subgroup_gap": 0.15,
@@ -15,5 +15,12 @@
       "max_subgroup_f1_gap": 0.0913
     }
   },
-  "fallback": "tfidf"
+  "fallback": "tfidf",
+  "tolerances_v2": {
+    "max_f1_drop": 0.02,
+    "max_recall_gap": 0.1,
+    "max_fpr_gap": 0.05,
+    "max_ungrounded_rate": 0.05,
+    "warn_min_group_precision": 0.6
+  }
 }

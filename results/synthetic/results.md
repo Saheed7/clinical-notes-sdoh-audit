@@ -66,6 +66,25 @@ A gap driven by low recall means missed needs; one driven by low precision or a 
 | llm:qwen2.5:7b | Medicare | 74 | 0.840 | 0.919 | 0.020 |
 | llm:qwen2.5:7b | Private | 19 | 0.789 | 0.789 | 0.008 |
 
+## Equalized-odds gaps (gate v2)
+
+Recall gap = unequal missed needs; false-positive-rate gap = unequal false alarms. Each is the highest group minus the lowest, with a paired bootstrap CI.
+
+| Extractor | Attribute | Recall gap (95% CI) | Most missed | FPR gap (95% CI) | Most false alarms |
+|---|---|---|---|---|---|
+| rules | sex | 0.092 (-0.040 to 0.222) | M | 0.000 (0.000 to 0.000) | none (tie) |
+| rules | race | 0.079 (-0.104 to 0.250) | Black | 0.000 (0.000 to 0.000) | none (tie) |
+| rules | insurance | 0.105 (-0.111 to 0.327) | Medicaid | 0.000 (0.000 to 0.000) | none (tie) |
+| tfidf | sex | 0.004 (-0.103 to 0.119) | M | 0.000 (0.000 to 0.000) | none (tie) |
+| tfidf | race | 0.097 (-0.035 to 0.227) | White | 0.000 (0.000 to 0.000) | none (tie) |
+| tfidf | insurance | 0.131 (-0.097 to 0.368) | Private | 0.000 (0.000 to 0.000) | none (tie) |
+| llm:llama3.1:8b | sex | 0.010 (0.000 to 0.033) | M | 0.004 (-0.015 to 0.022) | M |
+| llm:llama3.1:8b | race | 0.000 (0.000 to 0.000) | none (tie) | 0.008 (-0.016 to 0.029) | White |
+| llm:llama3.1:8b | insurance | 0.000 (0.000 to 0.000) | none (tie) | 0.000 (-0.025 to 0.029) | Medicaid |
+| llm:qwen2.5:7b | sex | 0.005 (-0.073 to 0.083) | F | 0.007 (-0.006 to 0.019) | M |
+| llm:qwen2.5:7b | race | 0.027 (-0.073 to 0.119) | White | 0.007 (-0.009 to 0.027) | Black |
+| llm:qwen2.5:7b | insurance | 0.129 (-0.048 to 0.342) | Private | 0.012 (-0.004 to 0.026) | Medicare |
+
 ## F1 by label
 
 | Extractor | housing_instability | food_insecurity | transportation_barrier | unemployment | social_isolation | substance_use |

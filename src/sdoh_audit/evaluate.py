@@ -38,6 +38,32 @@ def micro_recall(gold: np.ndarray, pred: np.ndarray) -> float:
     return tp / (tp + fn) if (tp + fn) else float("nan")
 
 
+def _recall(g: np.ndarray, p: np.ndarray) -> float:
+    tp, _, fn = _counts(g.ravel(), p.ravel())
+    return tp / (tp + fn) if (tp + fn) else float("nan")
+
+
+def _fpr(g: np.ndarray, p: np.ndarray) -> float:
+    _, fp, _ = _counts(g.ravel(), p.ravel())
+    negatives = int((g.ravel() == 0).sum())
+    return fp / negatives if negatives else float("nan")
+
+
+def _paired_gap(values: np.ndarray, boot_idx: list, G: np.ndarray, P: np.ndarray, metric,
+                high: str, low: str) -> tuple[float, float]:
+    """95% bootstrap CI of metric(high group) minus metric(low group), with both
+    groups taken from the same resampled notes."""
+    diffs = []
+    for idx in boot_idx:
+        v = values[idx]
+        a = metric(G[idx][v == high], P[idx][v == high])
+        b = metric(G[idx][v == low], P[idx][v == low])
+        if not (np.isnan(a) or np.isnan(b)):
+            diffs.append(a - b)
+    lo, hi = np.quantile(diffs, [0.025, 0.975])
+    return float(lo), float(hi)
+
+
 def per_label(gold: pd.DataFrame, pred: pd.DataFrame) -> dict[str, dict[str, float]]:
     out = {}
     for lab in LABELS:
@@ -67,7 +93,9 @@ def bootstrap_ci(gold: np.ndarray, pred: np.ndarray, n_boot: int = 1000, seed: i
 
 def subgroup_audit(gold: pd.DataFrame, pred: pd.DataFrame, min_n: int = 30, min_pos: int = 10,
                    gap_threshold: float = 0.05, n_boot: int = 1000, seed: int = 7) -> dict:
-    """Per-group micro-F1 and recall. The gap is best-group F1 minus worst-group F1.
+    """Per-group micro-F1, precision, recall and false-positive rate, with three
+    gaps: F1 (gate v1), recall and false-positive rate (gate v2). Each gap is the
+    best-scoring group minus the worst on that metric.
     Its 95% CI comes from a bootstrap over notes of that same best-minus-worst
     difference. An attribute is flagged only if the gap exceeds the threshold AND
     the CI excludes zero, so sampling noise in small groups is not reported as bias."""
@@ -98,22 +126,31 @@ def subgroup_audit(gold: pd.DataFrame, pred: pd.DataFrame, min_n: int = 30, min_
                 entry["status"] = "insufficient n"
             groups[str(value)] = entry
         result = {"groups": groups, "f1_gap": 0.0, "f1_gap_ci95": [0.0, 0.0],
-                  "best_group": None, "worst_group": None, "flag": False}
+                  "best_group": None, "worst_group": None, "flag": False,
+                  "recall_gap": 0.0, "recall_gap_ci95": [0.0, 0.0], "recall_worst_group": None,
+                  "fpr_gap": 0.0, "fpr_gap_ci95": [0.0, 0.0], "fpr_worst_group": None}
         if len(scored) > 1:
             best = max(scored, key=scored.get)
             worst = min(scored, key=scored.get)
-            diffs = []
-            for idx in boot_idx:
-                v = values[idx]
-                f_best = micro_f1(G_all[idx][v == best], P_all[idx][v == best])
-                f_worst = micro_f1(G_all[idx][v == worst], P_all[idx][v == worst])
-                if not (np.isnan(f_best) or np.isnan(f_worst)):
-                    diffs.append(f_best - f_worst)
-            lo, hi = np.quantile(diffs, [0.025, 0.975])
+            lo, hi = _paired_gap(values, boot_idx, G_all, P_all, micro_f1, best, worst)
             gap = scored[best] - scored[worst]
-            result.update({"f1_gap": gap, "f1_gap_ci95": [float(lo), float(hi)],
+            result.update({"f1_gap": gap, "f1_gap_ci95": [lo, hi],
                            "best_group": best, "worst_group": worst,
                            "flag": bool(gap > gap_threshold and lo > 0)})
+
+            # Equalized-odds view: missed needs (recall) and false alarms (FPR).
+            rec = {k: groups[k]["recall"] for k in scored}
+            r_hi, r_lo = max(rec, key=rec.get), min(rec, key=rec.get)
+            fpr = {k: groups[k]["false_positive_rate"] for k in scored}
+            f_hi, f_lo = max(fpr, key=fpr.get), min(fpr, key=fpr.get)
+            result.update({
+                "recall_gap": rec[r_hi] - rec[r_lo],
+                "recall_gap_ci95": list(_paired_gap(values, boot_idx, G_all, P_all, _recall, r_hi, r_lo)),
+                "recall_worst_group": r_lo,
+                "fpr_gap": fpr[f_hi] - fpr[f_lo],
+                "fpr_gap_ci95": list(_paired_gap(values, boot_idx, G_all, P_all, _fpr, f_hi, f_lo)),
+                "fpr_worst_group": f_hi,
+            })
         report[attr] = result
     return report
 

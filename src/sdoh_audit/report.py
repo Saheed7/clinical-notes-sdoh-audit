@@ -73,6 +73,23 @@ def write_report(results: dict, path: Path) -> None:
                 lines.append(f"| {name} | {g} | {entry['positives']} | {_f(entry['precision'])} | "
                              f"{_f(entry['recall'])} | {_f(entry['false_positive_rate'])} |")
 
+    lines += ["", "## Equalized-odds gaps (gate v2)", "",
+              ("Recall gap = unequal missed needs; false-positive-rate gap = unequal false "
+               "alarms. Each is the highest group minus the lowest, with a paired bootstrap CI."), "",
+              "| Extractor | Attribute | Recall gap (95% CI) | Most missed | FPR gap (95% CI) | Most false alarms |",
+              "|---|---|---|---|---|---|"]
+    for name, m in ex.items():
+        for attr, sa in m["subgroups"].items():
+            if sa["best_group"] is None:
+                lines.append(f"| {name} | {attr} | not scored | | not scored | |")
+                continue
+            rlo, rhi = sa["recall_gap_ci95"]
+            flo, fhi = sa["fpr_gap_ci95"]
+            most_missed = sa["recall_worst_group"] if sa["recall_gap"] > 0 else "none (tie)"
+            most_fa = sa["fpr_worst_group"] if sa["fpr_gap"] > 0 else "none (tie)"
+            lines.append(f"| {name} | {attr} | {_f(sa['recall_gap'])} ({_f(rlo)} to {_f(rhi)}) | "
+                         f"{most_missed} | {_f(sa['fpr_gap'])} ({_f(flo)} to {_f(fhi)}) | {most_fa} |")
+
     lines += ["", "## F1 by label", "", "| Extractor | " + " | ".join(LABELS) + " |",
               "|---|" + "---|" * len(LABELS)]
     for name, m in ex.items():

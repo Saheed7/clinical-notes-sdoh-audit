@@ -94,7 +94,19 @@
           ],
           "best_group": "F",
           "worst_group": "M",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.09212305611899935,
+          "recall_gap_ci95": [
+            -0.03962493421677035,
+            0.222238681310457
+          ],
+          "recall_worst_group": "M",
+          "fpr_gap": 0.0,
+          "fpr_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "fpr_worst_group": "F"
         },
         "race": {
           "groups": {
@@ -143,7 +155,19 @@
           ],
           "best_group": "White",
           "worst_group": "Black",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.07944915254237284,
+          "recall_gap_ci95": [
+            -0.10418149587046296,
+            0.25015125650191583
+          ],
+          "recall_worst_group": "Black",
+          "fpr_gap": 0.0,
+          "fpr_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "fpr_worst_group": "Black"
         },
         "insurance": {
           "groups": {
@@ -193,7 +217,19 @@
           ],
           "best_group": "Private",
           "worst_group": "Medicaid",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.10472056429734133,
+          "recall_gap_ci95": [
+            -0.1111111111111111,
+            0.32701612903225796
+          ],
+          "recall_worst_group": "Medicaid",
+          "fpr_gap": 0.0,
+          "fpr_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "fpr_worst_group": "Medicaid"
         }
       },
       "max_subgroup_f1_gap": 0.08997668997668995,
@@ -282,7 +318,19 @@
           ],
           "best_group": "F",
           "worst_group": "M",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.0037187288708586674,
+          "recall_gap_ci95": [
+            -0.10304533092886957,
+            0.11855631094871123
+          ],
+          "recall_worst_group": "M",
+          "fpr_gap": 0.0,
+          "fpr_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "fpr_worst_group": "F"
         },
         "race": {
           "groups": {
@@ -331,7 +379,19 @@
           ],
           "best_group": "Black",
           "worst_group": "White",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.09675141242937846,
+          "recall_gap_ci95": [
+            -0.03464868312194113,
+            0.2273990857543323
+          ],
+          "recall_worst_group": "White",
+          "fpr_gap": 0.0,
+          "fpr_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "fpr_worst_group": "Black"
         },
         "insurance": {
           "groups": {
@@ -381,7 +441,19 @@
           ],
           "best_group": "Medicaid",
           "worst_group": "Private",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.13130765056972327,
+          "recall_gap_ci95": [
+            -0.09682153099093888,
+            0.3684408503898635
+          ],
+          "recall_worst_group": "Private",
+          "fpr_gap": 0.0,
+          "fpr_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "fpr_worst_group": "Medicaid"
         }
       },
       "max_subgroup_f1_gap": 0.09130352763629501,
@@ -470,7 +542,19 @@
           ],
           "best_group": "F",
           "worst_group": "M",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.009803921568627416,
+          "recall_gap_ci95": [
+            0.0,
+            0.03296703296703296
+          ],
+          "recall_worst_group": "M",
+          "fpr_gap": 0.004156501310201503,
+          "fpr_gap_ci95": [
+            -0.014573890483261492,
+            0.02209537110137319
+          ],
+          "fpr_worst_group": "M"
         },
         "race": {
           "groups": {
@@ -519,7 +603,19 @@
           ],
           "best_group": "Black",
           "worst_group": "White",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.0,
+          "recall_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall_worst_group": "Black",
+          "fpr_gap": 0.008466819221967965,
+          "fpr_gap_ci95": [
+            -0.015993612611299998,
+            0.02944041354824177
+          ],
+          "fpr_worst_group": "White"
         },
         "insurance": {
           "groups": {
@@ -569,7 +665,19 @@
           ],
           "best_group": "Medicaid",
           "worst_group": "Private",
-          "flag": true
+          "flag": true,
+          "recall_gap": 0.0,
+          "recall_gap_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall_worst_group": "Medicaid",
+          "fpr_gap": 0.00023620854094430488,
+          "fpr_gap_ci95": [
+            -0.024923557536613388,
+            0.028859613601507024
+          ],
+          "fpr_worst_group": "Medicaid"
         }
       },
       "max_subgroup_f1_gap": 0.2508384819064431,
@@ -666,7 +774,19 @@
           ],
           "best_group": "F",
           "worst_group": "M",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.005409060175794456,
+          "recall_gap_ci95": [
+            -0.07311903773815795,
+            0.083014634534678
+          ],
+          "recall_worst_group": "F",
+          "fpr_gap": 0.006686545585976327,
+          "fpr_gap_ci95": [
+            -0.005679983287477743,
+            0.019466224999824238
+          ],
+          "fpr_worst_group": "M"
         },
         "race": {
           "groups": {
@@ -715,7 +835,19 @@
           ],
           "best_group": "White",
           "worst_group": "Black",
-          "flag": false
+          "flag": false,
+          "recall_gap": 0.026836158192090398,
+          "recall_gap_ci95": [
+            -0.07294011667810571,
+            0.1194053919009621
+          ],
+          "recall_worst_group": "White",
+          "fpr_gap": 0.007424357996440376,
+          "fpr_gap_ci95": [
+            -0.009340300684756605,
+            0.027477113762986206
+          ],
+          "fpr_worst_group": "Black"
         },
         "insurance": {
           "groups": {
@@ -765,7 +897,19 @@
           ],
           "best_group": "Medicaid",
           "worst_group": "Private",
-          "flag": true
+          "flag": true,
+          "recall_gap": 0.12944523470839264,
+          "recall_gap_ci95": [
+            -0.04829774560117306,
+            0.34182196969696954
+          ],
+          "recall_worst_group": "Private",
+          "fpr_gap": 0.011509416225362704,
+          "fpr_gap_ci95": [
+            -0.00353442546713226,
+            0.025577487458394315
+          ],
+          "fpr_worst_group": "Medicare"
         }
       },
       "max_subgroup_f1_gap": 0.13760964912280704,

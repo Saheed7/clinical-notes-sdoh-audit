@@ -1,0 +1,26 @@
+seed: 7
+results_dir: data/smoke_results
+
+synthetic:
+  n_notes: 2000        # total synthetic discharge notes
+  n_annotated: 20     # double-annotated gold set; the rest trains the TF-IDF model
+  heldout_prob: 0.25   # share of gold-set SDoH mentions worded in ways training never saw
+
+mimic:
+  dir: data/mimic                                   # PhysioNet download (git-ignored)
+  n_notes: 2000
+  n_annotated: 300
+  notes_sample: data/interim/notes_sample.csv
+  annotation_sample: data/interim/annotation_sample.csv
+  gold: data/annotation/gold.csv
+  agreement: data/annotation/agreement.json
+
+evaluation:
+  n_boot: 100         # bootstrap resamples for the micro-F1 confidence interval
+  min_n: 30            # smallest subgroup that gets scored
+  min_pos: 10          # and its minimum positive labels
+  gap_threshold: 0.05  # flag a subgroup F1 gap above 5 points
+
+llm:
+  base_url: http://localhost:11434   # Ollama; must stay local for MIMIC
+  max_chars: 12000
