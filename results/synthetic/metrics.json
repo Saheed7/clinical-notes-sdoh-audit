@@ -68,13 +68,23 @@
               "n": 164,
               "positives": 116,
               "micro_f1": 0.7039106145251397,
-              "recall": 0.5431034482758621
+              "precision": 1.0,
+              "recall": 0.5431034482758621,
+              "false_positive_rate": 0.0,
+              "tp": 63,
+              "fp": 0,
+              "fn": 53
             },
             "M": {
               "n": 136,
               "positives": 102,
               "micro_f1": 0.6216216216216216,
-              "recall": 0.45098039215686275
+              "precision": 1.0,
+              "recall": 0.45098039215686275,
+              "false_positive_rate": 0.0,
+              "tp": 46,
+              "fp": 0,
+              "fn": 56
             }
           },
           "f1_gap": 0.0822889929035181,
@@ -97,7 +107,12 @@
               "n": 65,
               "positives": 48,
               "micro_f1": 0.6086956521739131,
-              "recall": 0.4375
+              "precision": 1.0,
+              "recall": 0.4375,
+              "false_positive_rate": 0.0,
+              "tp": 21,
+              "fp": 0,
+              "fn": 27
             },
             "Hispanic": {
               "n": 25,
@@ -113,7 +128,12 @@
               "n": 173,
               "positives": 118,
               "micro_f1": 0.6815642458100558,
-              "recall": 0.5169491525423728
+              "precision": 1.0,
+              "recall": 0.5169491525423728,
+              "false_positive_rate": 0.0,
+              "tp": 61,
+              "fp": 0,
+              "fn": 57
             }
           },
           "f1_gap": 0.07286859363614273,
@@ -131,19 +151,34 @@
               "n": 73,
               "positives": 97,
               "micro_f1": 0.6433566433566433,
-              "recall": 0.4742268041237113
+              "precision": 1.0,
+              "recall": 0.4742268041237113,
+              "false_positive_rate": 0.0,
+              "tp": 46,
+              "fp": 0,
+              "fn": 51
             },
             "Medicare": {
               "n": 122,
               "positives": 74,
               "micro_f1": 0.6902654867256637,
-              "recall": 0.527027027027027
+              "precision": 1.0,
+              "recall": 0.527027027027027,
+              "false_positive_rate": 0.0,
+              "tp": 39,
+              "fp": 0,
+              "fn": 35
             },
             "Private": {
               "n": 84,
               "positives": 19,
               "micro_f1": 0.7333333333333333,
-              "recall": 0.5789473684210527
+              "precision": 1.0,
+              "recall": 0.5789473684210527,
+              "false_positive_rate": 0.0,
+              "tp": 11,
+              "fp": 0,
+              "fn": 8
             },
             "Self-pay": {
               "n": 21,
@@ -221,13 +256,23 @@
               "n": 164,
               "positives": 116,
               "micro_f1": 0.8627450980392157,
-              "recall": 0.7586206896551724
+              "precision": 1.0,
+              "recall": 0.7586206896551724,
+              "false_positive_rate": 0.0,
+              "tp": 88,
+              "fp": 0,
+              "fn": 28
             },
             "M": {
               "n": 136,
               "positives": 102,
               "micro_f1": 0.8603351955307262,
-              "recall": 0.7549019607843137
+              "precision": 1.0,
+              "recall": 0.7549019607843137,
+              "false_positive_rate": 0.0,
+              "tp": 77,
+              "fp": 0,
+              "fn": 25
             }
           },
           "f1_gap": 0.002409902508489492,
@@ -250,7 +295,12 @@
               "n": 65,
               "positives": 48,
               "micro_f1": 0.8837209302325582,
-              "recall": 0.7916666666666666
+              "precision": 1.0,
+              "recall": 0.7916666666666666,
+              "false_positive_rate": 0.0,
+              "tp": 38,
+              "fp": 0,
+              "fn": 10
             },
             "Hispanic": {
               "n": 25,
@@ -266,7 +316,12 @@
               "n": 173,
               "positives": 118,
               "micro_f1": 0.82,
-              "recall": 0.6949152542372882
+              "precision": 1.0,
+              "recall": 0.6949152542372882,
+              "false_positive_rate": 0.0,
+              "tp": 82,
+              "fp": 0,
+              "fn": 36
             }
           },
           "f1_gap": 0.0637209302325582,
@@ -284,19 +339,34 @@
               "n": 73,
               "positives": 97,
               "micro_f1": 0.8654970760233918,
-              "recall": 0.7628865979381443
+              "precision": 1.0,
+              "recall": 0.7628865979381443,
+              "false_positive_rate": 0.0,
+              "tp": 74,
+              "fp": 0,
+              "fn": 23
             },
             "Medicare": {
               "n": 122,
               "positives": 74,
               "micro_f1": 0.8346456692913385,
-              "recall": 0.7162162162162162
+              "precision": 1.0,
+              "recall": 0.7162162162162162,
+              "false_positive_rate": 0.0,
+              "tp": 53,
+              "fp": 0,
+              "fn": 21
             },
             "Private": {
               "n": 84,
               "positives": 19,
               "micro_f1": 0.7741935483870968,
-              "recall": 0.631578947368421
+              "precision": 1.0,
+              "recall": 0.631578947368421,
+              "false_positive_rate": 0.0,
+              "tp": 12,
+              "fp": 0,
+              "fn": 7
             },
             "Self-pay": {
               "n": 21,
@@ -319,6 +389,424 @@
         "A": 0.8571428571428571,
         "B": 0.8651162790697674
       }
+    },
+    "llm:llama3.1:8b": {
+      "n_notes": 300,
+      "n_positive_labels": 218,
+      "micro_f1": 0.8875255623721882,
+      "micro_f1_ci95": [
+        0.8540292960842154,
+        0.9163498098859315
+      ],
+      "macro_f1": 0.8917506256402277,
+      "per_label": {
+        "housing_instability": {
+          "precision": 0.9655172413793104,
+          "recall": 1.0,
+          "f1": 0.9824561403508771,
+          "support": 28
+        },
+        "food_insecurity": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578947,
+          "support": 32
+        },
+        "transportation_barrier": {
+          "precision": 0.673469387755102,
+          "recall": 1.0,
+          "f1": 0.8048780487804879,
+          "support": 33
+        },
+        "unemployment": {
+          "precision": 0.7647058823529411,
+          "recall": 1.0,
+          "f1": 0.8666666666666667,
+          "support": 26
+        },
+        "social_isolation": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "support": 40
+        },
+        "substance_use": {
+          "precision": 0.7945205479452054,
+          "recall": 0.9830508474576272,
+          "f1": 0.8787878787878788,
+          "support": 59
+        }
+      },
+      "subgroups": {
+        "sex": {
+          "groups": {
+            "F": {
+              "n": 164,
+              "positives": 116,
+              "micro_f1": 0.8923076923076924,
+              "precision": 0.8055555555555556,
+              "recall": 1.0,
+              "false_positive_rate": 0.03225806451612903,
+              "tp": 116,
+              "fp": 28,
+              "fn": 0
+            },
+            "M": {
+              "n": 136,
+              "positives": 102,
+              "micro_f1": 0.8820960698689956,
+              "precision": 0.7952755905511811,
+              "recall": 0.9901960784313726,
+              "false_positive_rate": 0.036414565826330535,
+              "tp": 101,
+              "fp": 26,
+              "fn": 1
+            }
+          },
+          "f1_gap": 0.010211622438696777,
+          "f1_gap_ci95": [
+            -0.0530731224102343,
+            0.0748774191430066
+          ],
+          "best_group": "F",
+          "worst_group": "M",
+          "flag": false
+        },
+        "race": {
+          "groups": {
+            "Asian": {
+              "n": 18,
+              "positives": 13,
+              "status": "insufficient n"
+            },
+            "Black": {
+              "n": 65,
+              "positives": 48,
+              "micro_f1": 0.9142857142857143,
+              "precision": 0.8421052631578947,
+              "recall": 1.0,
+              "false_positive_rate": 0.02631578947368421,
+              "tp": 48,
+              "fp": 9,
+              "fn": 0
+            },
+            "Hispanic": {
+              "n": 25,
+              "positives": 26,
+              "status": "insufficient n"
+            },
+            "Other": {
+              "n": 19,
+              "positives": 13,
+              "status": "insufficient n"
+            },
+            "White": {
+              "n": 173,
+              "positives": 118,
+              "micro_f1": 0.8805970149253731,
+              "precision": 0.7866666666666666,
+              "recall": 1.0,
+              "false_positive_rate": 0.034782608695652174,
+              "tp": 118,
+              "fp": 32,
+              "fn": 0
+            }
+          },
+          "f1_gap": 0.033688699360341134,
+          "f1_gap_ci95": [
+            -0.04786491769100461,
+            0.10645369256242548
+          ],
+          "best_group": "Black",
+          "worst_group": "White",
+          "flag": false
+        },
+        "insurance": {
+          "groups": {
+            "Medicaid": {
+              "n": 73,
+              "positives": 97,
+              "micro_f1": 0.941747572815534,
+              "precision": 0.8899082568807339,
+              "recall": 1.0,
+              "false_positive_rate": 0.03519061583577713,
+              "tp": 97,
+              "fp": 12,
+              "fn": 0
+            },
+            "Medicare": {
+              "n": 122,
+              "positives": 74,
+              "micro_f1": 0.8654970760233918,
+              "precision": 0.7628865979381443,
+              "recall": 1.0,
+              "false_positive_rate": 0.034954407294832825,
+              "tp": 74,
+              "fp": 23,
+              "fn": 0
+            },
+            "Private": {
+              "n": 84,
+              "positives": 19,
+              "micro_f1": 0.6909090909090909,
+              "precision": 0.5277777777777778,
+              "recall": 1.0,
+              "false_positive_rate": 0.03505154639175258,
+              "tp": 19,
+              "fp": 17,
+              "fn": 0
+            },
+            "Self-pay": {
+              "n": 21,
+              "positives": 28,
+              "status": "insufficient n"
+            }
+          },
+          "f1_gap": 0.2508384819064431,
+          "f1_gap_ci95": [
+            0.11150303498400813,
+            0.4133636363636363
+          ],
+          "best_group": "Medicaid",
+          "worst_group": "Private",
+          "flag": true
+        }
+      },
+      "max_subgroup_f1_gap": 0.2508384819064431,
+      "llm": {
+        "calls": 0,
+        "cache_hits": 300,
+        "parse_errors": 0,
+        "positive_claims": 272,
+        "ungrounded_dropped": 1,
+        "ungrounded_rate": 0.003676470588235294
+      },
+      "by_documentation_style": {
+        "A": 0.9056603773584906,
+        "B": 0.8736462093862816
+      }
+    },
+    "llm:qwen2.5:7b": {
+      "n_notes": 300,
+      "n_positive_labels": 218,
+      "micro_f1": 0.897025171624714,
+      "micro_f1_ci95": [
+        0.8637319636785803,
+        0.9248883166842464
+      ],
+      "macro_f1": 0.8948557295441842,
+      "per_label": {
+        "housing_instability": {
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "f1": 0.9629629629629629,
+          "support": 28
+        },
+        "food_insecurity": {
+          "precision": 0.9142857142857143,
+          "recall": 1.0,
+          "f1": 0.9552238805970149,
+          "support": 32
+        },
+        "transportation_barrier": {
+          "precision": 0.8333333333333334,
+          "recall": 0.9090909090909091,
+          "f1": 0.8695652173913043,
+          "support": 33
+        },
+        "unemployment": {
+          "precision": 0.631578947368421,
+          "recall": 0.9230769230769231,
+          "f1": 0.75,
+          "support": 26
+        },
+        "social_isolation": {
+          "precision": 1.0,
+          "recall": 0.825,
+          "f1": 0.9041095890410958,
+          "support": 40
+        },
+        "substance_use": {
+          "precision": 1.0,
+          "recall": 0.864406779661017,
+          "f1": 0.9272727272727272,
+          "support": 59
+        }
+      },
+      "subgroups": {
+        "sex": {
+          "groups": {
+            "F": {
+              "n": 164,
+              "positives": 116,
+              "micro_f1": 0.9043478260869565,
+              "precision": 0.9122807017543859,
+              "recall": 0.896551724137931,
+              "false_positive_rate": 0.01152073732718894,
+              "tp": 104,
+              "fp": 10,
+              "fn": 12
+            },
+            "M": {
+              "n": 136,
+              "positives": 102,
+              "micro_f1": 0.8888888888888888,
+              "precision": 0.8761904761904762,
+              "recall": 0.9019607843137255,
+              "false_positive_rate": 0.018207282913165267,
+              "tp": 92,
+              "fp": 13,
+              "fn": 10
+            }
+          },
+          "f1_gap": 0.01545893719806768,
+          "f1_gap_ci95": [
+            -0.046238850969117465,
+            0.07945090937418718
+          ],
+          "best_group": "F",
+          "worst_group": "M",
+          "flag": false
+        },
+        "race": {
+          "groups": {
+            "Asian": {
+              "n": 18,
+              "positives": 13,
+              "status": "insufficient n"
+            },
+            "Black": {
+              "n": 65,
+              "positives": 48,
+              "micro_f1": 0.8888888888888888,
+              "precision": 0.8627450980392157,
+              "recall": 0.9166666666666666,
+              "false_positive_rate": 0.02046783625730994,
+              "tp": 44,
+              "fp": 7,
+              "fn": 4
+            },
+            "Hispanic": {
+              "n": 25,
+              "positives": 26,
+              "status": "insufficient n"
+            },
+            "Other": {
+              "n": 19,
+              "positives": 13,
+              "status": "insufficient n"
+            },
+            "White": {
+              "n": 173,
+              "positives": 118,
+              "micro_f1": 0.8936170212765957,
+              "precision": 0.8974358974358975,
+              "recall": 0.8898305084745762,
+              "false_positive_rate": 0.013043478260869565,
+              "tp": 105,
+              "fp": 12,
+              "fn": 13
+            }
+          },
+          "f1_gap": 0.004728132387706863,
+          "f1_gap_ci95": [
+            -0.07425031109241634,
+            0.09720137097977531
+          ],
+          "best_group": "White",
+          "worst_group": "Black",
+          "flag": false
+        },
+        "insurance": {
+          "groups": {
+            "Medicaid": {
+              "n": 73,
+              "positives": 97,
+              "micro_f1": 0.9270833333333334,
+              "precision": 0.9368421052631579,
+              "recall": 0.9175257731958762,
+              "false_positive_rate": 0.017595307917888565,
+              "tp": 89,
+              "fp": 6,
+              "fn": 8
+            },
+            "Medicare": {
+              "n": 122,
+              "positives": 74,
+              "micro_f1": 0.8774193548387097,
+              "precision": 0.8395061728395061,
+              "recall": 0.918918918918919,
+              "false_positive_rate": 0.019756838905775075,
+              "tp": 68,
+              "fp": 13,
+              "fn": 6
+            },
+            "Private": {
+              "n": 84,
+              "positives": 19,
+              "micro_f1": 0.7894736842105263,
+              "precision": 0.7894736842105263,
+              "recall": 0.7894736842105263,
+              "false_positive_rate": 0.008247422680412371,
+              "tp": 15,
+              "fp": 4,
+              "fn": 4
+            },
+            "Self-pay": {
+              "n": 21,
+              "positives": 28,
+              "status": "insufficient n"
+            }
+          },
+          "f1_gap": 0.13760964912280704,
+          "f1_gap_ci95": [
+            0.001443833298074864,
+            0.32417664211172487
+          ],
+          "best_group": "Medicaid",
+          "worst_group": "Private",
+          "flag": true
+        }
+      },
+      "max_subgroup_f1_gap": 0.13760964912280704,
+      "llm": {
+        "calls": 0,
+        "cache_hits": 300,
+        "parse_errors": 0,
+        "positive_claims": 222,
+        "ungrounded_dropped": 3,
+        "ungrounded_rate": 0.013513513513513514
+      },
+      "by_documentation_style": {
+        "A": 0.9312169312169312,
+        "B": 0.8709677419354839
+      }
+    }
+  },
+  "comparisons_vs_tfidf": {
+    "rules": {
+      "diff": -0.19495213228894692,
+      "ci95": [
+        -0.25681222825664257,
+        -0.14009614163226422
+      ],
+      "p_value": 0.0
+    },
+    "llm:llama3.1:8b": {
+      "diff": 0.025906763416574607,
+      "ci95": [
+        -0.018352249309417774,
+        0.07350148265918453
+      ],
+      "p_value": 0.25
+    },
+    "llm:qwen2.5:7b": {
+      "diff": 0.035406372669100405,
+      "ci95": [
+        -0.011894990376800533,
+        0.08311079655299551
+      ],
+      "p_value": 0.146
     }
   }
 }

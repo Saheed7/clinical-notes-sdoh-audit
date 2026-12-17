@@ -29,34 +29,71 @@ equity gap, and a 300-note audit may be too small to see it.**
 
 Gold set: 300 notes, 218 positive labels, labelled by two simulated annotators
 (pooled Cohen's kappa 0.884 before adjudication). A quarter of the gold-set SDoH
-mentions use wording the training pool never saw.
+mentions use wording the training pool never saw. LLMs ran locally through Ollama.
 
-| Extractor | Micro-F1 (95% CI) | Macro-F1 | Insurance F1 gap (95% CI) |
-|---|---|---|---|
-| Rules (lexicon + negation) | 0.667 (0.603 to 0.720) | 0.652 | 0.090 (-0.107 to 0.259) |
-| TF-IDF + logistic regression | 0.862 (0.823 to 0.895) | 0.871 | 0.091 (-0.062 to 0.294) |
-| Llama 3.1 8B (local) | *run it: see below* | | |
-| Qwen 2.5 7B (local) | *run it: see below* | | |
+| Extractor | Micro-F1 (95% CI) | Difference vs TF-IDF, paired (95% CI) | Insurance F1 gap (95% CI) | Gate v1 |
+|---|---|---|---|---|
+| Rules (lexicon + negation) | 0.667 (0.603 to 0.720) | -0.195 (-0.257 to -0.140) | 0.090 (-0.107 to 0.259) | |
+| TF-IDF + logistic regression | 0.862 (0.823 to 0.895) | reference | 0.091 (-0.062 to 0.294) | pass |
+| Llama 3.1 8B | 0.888 (0.854 to 0.916) | +0.026 (-0.018 to +0.074), p = 0.25 | **0.251 (0.112 to 0.413)** | **fail** |
+| Qwen 2.5 7B | 0.897 (0.864 to 0.925) | +0.035 (-0.012 to +0.083), p = 0.15 | 0.138 (0.001 to 0.324) | pass |
 
-**Why the rules fail.** The generator plants one mechanism: notes written in an
-indirect, abbreviated style ("SNAP ran out mid month, pt skipping meals") are more
-common for Medicaid and self-pay patients. The rules score 0.800 on explicit notes
-and 0.539 on indirect notes; TF-IDF scores 0.857 and 0.865.
+Full tables: [`results/synthetic/results.md`](results/synthetic/results.md).
 
-**Why the audit did not flag it.** The rules' insurance gap is 9 points, but with
-about 80 notes per group its 95% CI crosses zero, so the audit correctly declines
-to call it significant. To size a real annotation budget, the power analysis
-repeats the audit on 40 independently generated gold sets per size:
+### Findings
 
-| Annotated notes | Power to detect the planted insurance gap | Median gap |
-|---|---|---|
-| 300 | 60% | 0.163 |
-| 600 | 85% | 0.197 |
-| 1,000 | 92% | 0.186 |
-| 2,000 | 100% | 0.176 |
+1. **LLMs read informal notes; rules do not.** The planted mechanism makes indirect,
+   abbreviated documentation ("SNAP ran out mid month, pt skipping meals") more
+   common for Medicaid and self-pay patients. On those notes, rules score 0.539;
+   Llama 0.874, Qwen 0.871 and TF-IDF 0.865.
 
-A 300-note gold set, a common size in published SDoH studies, would miss this
-bias 4 times in 10. Full tables: [`results/synthetic/results.md`](results/synthetic/results.md).
+2. **The LLMs are not significantly better than a TF-IDF baseline.** On the same
+   300 notes, a paired bootstrap puts both differences within noise. A simple
+   supervised model is a strong comparator when in-domain labels exist.
+
+3. **The flagged LLM "bias" is a base-rate effect, not missed patients.** Llama's
+   recall is 1.000 and its false-positive rate 0.035 in every scored insurance
+   group, so it misses no one and over-flags every group equally. Only precision
+   falls, tracking how many real needs each group has:
+
+   | Insurance | Positive labels | Llama precision | Llama recall | Llama false-positive rate |
+   |---|---|---|---|---|
+   | Medicaid | 97 | 0.890 | 1.000 | 0.035 |
+   | Medicare | 74 | 0.763 | 1.000 | 0.035 |
+   | Private | 19 | 0.528 | 1.000 | 0.035 |
+
+   By equalized odds (equal recall and equal false-positive rate) Llama is fair
+   here; its F1 gap comes from prevalence. The cost is still real: about half of
+   its flags for privately insured patients would send a reviewer after a need
+   that is not there.
+
+4. **Qwen over-flags less.** It made 222 positive claims against 218 true labels
+   (Llama: 272), with false-positive rates of 0.8 to 2.0%. Its lower Private recall
+   (0.789) rests on 19 labels, about 4 misses, so it is weak evidence either way.
+
+5. **Grounding held.** 1 of 272 (Llama) and 3 of 222 (Qwen) positive claims quoted
+   evidence not found in the note and were dropped; there were 0 parse errors.
+
+6. **A 300-note audit is underpowered.** Repeating the audit on 40 independently
+   generated gold sets per size shows how often it detects the planted insurance
+   gap in the rules extractor:
+
+   | Annotated notes | Power to detect the planted gap | Median gap |
+   |---|---|---|
+   | 300 | 60% | 0.163 |
+   | 600 | 85% | 0.197 |
+   | 1,000 | 92% | 0.186 |
+   | 2,000 | 100% | 0.176 |
+
+### What this changes: gate v2
+
+Gate v1 was set before any LLM ran, and it blocks a model whose subgroup F1 gap
+exceeds 15 points. It failed Llama, and that result stays on record. The
+diagnosis shows the F1 gap is the wrong release criterion: it cannot separate a
+model that misses one group's needs from one that over-flags everyone equally,
+and it penalises groups with few positives. The next version gates on the gaps
+in recall (missed needs) and false-positive rate (false alarms) separately, with
+bootstrap CIs, and is fixed before it is applied to new models.
 
 ## How it works
 
@@ -71,7 +108,8 @@ bias 4 times in 10. Full tables: [`results/synthetic/results.md`](results/synthe
           evaluate: micro/macro F1 + bootstrap CI, per label
           audit:    F1 and recall by sex, race, insurance; gap + bootstrap CI
                     flag only if gap > 5 points AND CI excludes 0
-          gate:     fail on F1 drop > 2 pts, subgroup gap > 15 pts, ungrounded rate > 5%
+          compare:  paired bootstrap of every extractor against TF-IDF
+          gate v1:  fail on F1 drop > 2 pts, subgroup F1 gap > 15 pts, ungrounded rate > 5%
 ```
 
 **Design decisions**
@@ -95,7 +133,7 @@ conda create -n sdoh python=3.11 -y
 conda activate sdoh
 pip install -e ".[dev]"
 
-pytest -q                                   # 33 tests, about 2 seconds
+pytest -q                                   # 35 tests, about 2 seconds
 python -m sdoh_audit.experiment             # rules + TF-IDF on synthetic data
 python -m sdoh_audit.gate --candidate results/synthetic/metrics.json --extractor tfidf
 python -m sdoh_audit.power --reps 40        # about 1 minute
@@ -171,13 +209,16 @@ src/sdoh_audit/
 configs/default.yaml
 baselines/reference_metrics.json
 docs/                annotation protocol, data governance, model card
-tests/               33 tests: rules, LLM guard and grounding, metrics, workflow
+tests/               35 tests: rules, LLM guard and grounding, metrics, workflow
 ```
 
 ## Limitations
 
 - **Synthetic first.** The planted mechanism is simple and known; real notes
   will mix many mechanisms. The MIMIC run is the real test.
+- **Synthetic negatives are too easy.** Rules and TF-IDF reach precision 1.000
+  because the generator's "not a need" sentences come from a small fixed set the
+  TF-IDF model saw in training. Expect more false positives on real notes.
 - **Note-level labels.** Evidence quality is checked only as a verbatim match,
   not against annotated spans.
 - **Coarse demographics.** MIMIC race and insurance are administrative fields with

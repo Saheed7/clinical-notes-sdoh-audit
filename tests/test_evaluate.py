@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, f1_score
 
-from sdoh_audit.evaluate import cohen_kappa, evaluate, micro_f1, subgroup_audit
+from sdoh_audit.evaluate import cohen_kappa, evaluate, micro_f1, paired_bootstrap, subgroup_audit
 from sdoh_audit.labels import LABELS
 
 
@@ -50,3 +50,23 @@ def test_evaluate_aligns_by_note_id():
     pred = gold.sample(frac=1, random_state=0)  # shuffled but identical
     m = evaluate(gold, pred, n_boot=50)
     assert m["micro_f1"] == 1.0
+
+
+def test_group_error_profile_separates_misses_from_false_alarms():
+    gold = pd.concat([_frame(150, "Medicaid"), _frame(150, "Private")], ignore_index=True)
+    pred = gold.copy()
+    private = pred["insurance"] == "Private"
+    pred.loc[private, LABELS] = 1  # over-flag one group: perfect recall, many false alarms
+    groups = subgroup_audit(gold, pred, n_boot=50)["insurance"]["groups"]
+    assert groups["Private"]["recall"] == 1.0
+    assert groups["Private"]["false_positive_rate"] == 1.0
+    assert groups["Medicaid"]["false_positive_rate"] == 0.0
+
+
+def test_paired_bootstrap_detects_a_real_difference():
+    rng = np.random.default_rng(3)
+    g = rng.integers(0, 2, (300, 6))
+    better = g.copy()
+    worse = np.where(rng.random((300, 6)) < 0.3, 1 - g, g)
+    res = paired_bootstrap(g, better, worse, n_boot=300)
+    assert res["diff"] > 0 and res["ci95"][0] > 0 and res["p_value"] < 0.01

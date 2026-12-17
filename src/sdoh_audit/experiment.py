@@ -20,7 +20,7 @@ import pandas as pd
 import yaml
 
 from . import annotate, synth
-from .evaluate import evaluate, micro_f1
+from .evaluate import evaluate, micro_f1, paired_bootstrap
 from .extractors import LLMExtractor, RulesExtractor, TfidfExtractor
 from .labels import LABELS
 from .report import write_report
@@ -112,6 +112,14 @@ def run(cfg: dict, source: str, llm_models: list[str]) -> dict:
                 for style, g in gold.groupby("style")
             }
         results["extractors"][name] = metrics
+
+    # Paired comparison of every extractor against the TF-IDF reference.
+    G = gold[LABELS].to_numpy()
+    aligned = {n: p.set_index("note_id").loc[gold["note_id"], LABELS].to_numpy() for n, p in preds.items()}
+    results["comparisons_vs_tfidf"] = {
+        name: paired_bootstrap(G, aligned[name], aligned["tfidf"], ev["n_boot"], cfg["seed"])
+        for name in preds if name != "tfidf"
+    }
     return results
 
 

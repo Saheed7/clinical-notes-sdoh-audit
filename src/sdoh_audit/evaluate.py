@@ -83,8 +83,16 @@ def subgroup_audit(gold: pd.DataFrame, pred: pd.DataFrame, min_n: int = 30, min_
             positives = int(G_all[mask].sum())
             entry = {"n": int(mask.sum()), "positives": positives}
             if mask.sum() >= min_n and positives >= min_pos:
-                entry["micro_f1"] = micro_f1(G_all[mask], P_all[mask])
-                entry["recall"] = micro_recall(G_all[mask], P_all[mask])
+                g, p = G_all[mask].ravel(), P_all[mask].ravel()
+                tp, fp, fn = _counts(g, p)
+                negatives = int((g == 0).sum())
+                entry.update({
+                    "micro_f1": micro_f1(g, p),
+                    "precision": tp / (tp + fp) if (tp + fp) else float("nan"),
+                    "recall": tp / (tp + fn) if (tp + fn) else float("nan"),
+                    "false_positive_rate": fp / negatives if negatives else float("nan"),
+                    "tp": tp, "fp": fp, "fn": fn,
+                })
                 scored[str(value)] = entry["micro_f1"]
             else:
                 entry["status"] = "insufficient n"
@@ -129,6 +137,27 @@ def evaluate(gold: pd.DataFrame, pred: pd.DataFrame, n_boot: int = 1000, seed: i
         "subgroups": sub,
         "max_subgroup_f1_gap": max(v["f1_gap"] for v in sub.values()),
     }
+
+
+def paired_bootstrap(gold: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray, n_boot: int = 1000,
+                     seed: int = 7) -> dict:
+    """Micro-F1 difference (a minus b) on the SAME resampled notes. Because both
+    extractors are scored on identical notes, this test is far more sensitive than
+    comparing two separate confidence intervals for overlap."""
+    rng = np.random.default_rng(seed)
+    n = gold.shape[0]
+    diffs = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, n)
+        a, b = micro_f1(gold[idx], pred_a[idx]), micro_f1(gold[idx], pred_b[idx])
+        if not (np.isnan(a) or np.isnan(b)):
+            diffs.append(a - b)
+    diffs = np.asarray(diffs)
+    lo, hi = np.quantile(diffs, [0.025, 0.975])
+    # two-sided bootstrap p-value: how often the sign of the difference flips
+    p = min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean()))
+    return {"diff": micro_f1(gold, pred_a) - micro_f1(gold, pred_b),
+            "ci95": [float(lo), float(hi)], "p_value": float(p)}
 
 
 def cohen_kappa(a: np.ndarray, b: np.ndarray) -> float:

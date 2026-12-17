@@ -54,6 +54,25 @@ def write_report(results: dict, path: Path) -> None:
                 gap_cell = f"{_f(sa['f1_gap'])} ({_f(lo)} to {_f(hi)}){mark}"
             lines.append(f"| {name} | " + " | ".join(cells) + f" | {gap_cell} |")
 
+    comps = results.get("comparisons_vs_tfidf") or {}
+    if comps:
+        lines += ["", "## Paired comparison against TF-IDF (same notes resampled)", "",
+                  "| Extractor | Micro-F1 difference | 95% CI | p-value |", "|---|---|---|---|"]
+        for name, c in comps.items():
+            lo, hi = c["ci95"]
+            lines.append(f"| {name} | {c['diff']:+.3f} | {lo:+.3f} to {hi:+.3f} | {c['p_value']:.3f} |")
+
+    lines += ["", "## Error profile by insurance (why a gap exists)", "",
+              ("A gap driven by low recall means missed needs; one driven by low precision "
+               "or a high false-positive rate means over-flagging."), "",
+              "| Extractor | Group | Positive labels in gold | Precision | Recall | False-positive rate |",
+              "|---|---|---|---|---|---|"]
+    for name, m in ex.items():
+        for g, entry in m["subgroups"]["insurance"]["groups"].items():
+            if "precision" in entry:
+                lines.append(f"| {name} | {g} | {entry['positives']} | {_f(entry['precision'])} | "
+                             f"{_f(entry['recall'])} | {_f(entry['false_positive_rate'])} |")
+
     lines += ["", "## F1 by label", "", "| Extractor | " + " | ".join(LABELS) + " |",
               "|---|" + "---|" * len(LABELS)]
     for name, m in ex.items():
